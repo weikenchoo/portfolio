@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choo Wei Ken — Backend &amp; Blockchain Developer</title>
+  <meta name="description" content="Portfolio of Choo Wei Ken — Backend Developer specializing in Node.js, blockchain, and fintech applications." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef7ff',
+              100: '#d9edff',
+              200: '#bce0ff',
+              300: '#8ecdff',
+              400: '#59b0ff',
+              500: '#338dff',
+              600: '#1a6df5',
+              700: '#1457e1',
+              800: '#1746b6',
+              900: '#193d8f',
+              950: '#142757',
+            },
+            surface: {
+              50: '#f8fafc',
+              100: '#f1f5f9',
+              200: '#e2e8f0',
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(51, 141, 255, 0.15); }
+      50% { box-shadow: 0 0 40px rgba(51, 141, 255, 0.3); }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-fade-up {
+      animation: fadeUp 0.7s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.5s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-slide-right {
+      animation: slideRight 0.6s ease-out forwards;
+      opacity: 0;
+    }
+    .animate-float {
+      animation: float 6s ease-in-out infinite;
+    }
+
+    /* Intersection observer driven */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* Gradient text */
+    .gradient-text {
+      background: linear-gradient(135deg, #338dff 0%, #59b0ff 50%, #8ecdff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Glass card */
+    .glass {
+      background: rgba(30, 41, 59, 0.5);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 141, 255, 0.08);
+    }
+
+    /* Hover card lift */
+    .card-hover {
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border-color: rgba(51, 141, 255, 0.2);
+    }
+
+    /* Timeline */
+    .timeline-dot {
+      box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px #338dff;
+    }
+
+    /* Skill pill */
+    .skill-pill {
+      transition: all 0.3s ease;
+    }
+    .skill-pill:hover {
+      background: rgba(51, 141, 255, 0.15);
+      border-color: rgba(51, 141, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    /* Hero background grid */
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(51, 141, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(51, 141, 255, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Nav active */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #338dff;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Stat counter */
+    .stat-card {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+  </style>
+</head>
+<body class="bg-surface-950 text-gray-300 font-sans antialiased overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#hero" class="font-bold text-xl text-white tracking-tight">
+        <span class="text-brand-500">&lt;</span>WK<span class="text-brand-500">/&gt;</span>
+      </a>
+      <!-- Desktop nav -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">About</a>
+        <a href="#experience" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Experience</a>
+        <a href="#projects" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Projects</a>
+        <a href="#skills" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Skills</a>
+        <a href="#education" class="nav-link text-sm text-gray-400 hover:text-white transition-colors">Education</a>
+        <a href="#contact" class="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white text-sm rounded-lg transition-colors font-medium">Contact</a>
+      </div>
+      <!-- Mobile hamburger -->
+      <button id="menu-toggle" class="md:hidden text-gray-400 hover:text-white transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="mobile-menu fixed top-0 right-0 h-full w-64 bg-surface-900/95 backdrop-blur-lg border-l border-surface-800 md:hidden z-50">
+      <div class="p-6">
+        <button id="menu-close" class="mb-8 text-gray-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+        <div class="flex flex-col gap-6">
+          <a href="#about" class="mobile-link text-gray-300 hover:text-white transition-colors">About</a>
+          <a href="#experience" class="mobile-link text-gray-300 hover:text-white transition-colors">Experience</a>
+          <a href="#projects" class="mobile-link text-gray-300 hover:text-white transition-colors">Projects</a>
+          <a href="#skills" class="mobile-link text-gray-300 hover:text-white transition-colors">Skills</a>
+          <a href="#education" class="mobile-link text-gray-300 hover:text-white transition-colors">Education</a>
+          <a href="#contact" class="mobile-link px-4 py-2 bg-brand-600 text-white text-center rounded-lg font-medium">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-screen flex items-center hero-grid">
+    <!-- Decorative blobs -->
+    <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-brand-400/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-6 py-32 md:py-0 w-full">
+      <div class="max-w-3xl">
+        <p class="animate-fade-up text-brand-400 font-mono text-sm mb-4 tracking-wider">Hi, my name is</p>
+        <h1 class="animate-fade-up text-5xl md:text-7xl font-extrabold text-white mb-4 leading-tight" style="animation-delay: 0.1s">
+          Choo Wei Ken<span class="text-brand-500">.</span>
+        </h1>
+        <h2 class="animate-fade-up text-2xl md:text-4xl font-bold text-gray-400 mb-6" style="animation-delay: 0.2s">
+          I build things for the <span class="gradient-text">backend &amp; blockchain</span>.
+        </h2>
+        <p class="animate-fade-up text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed" style="animation-delay: 0.3s">
+          Backend Developer specializing in <span class="text-gray-200">Node.js</span>, <span class="text-gray-200">fintech APIs</span>, and <span class="text-gray-200">blockchain integration</span>. Currently engineering scalable systems at V&nbsp;Systems, partnering with Malaysia's top financial institutions.
+        </p>
+        <div class="animate-fade-up flex flex-wrap gap-4" style="animation-delay: 0.4s">
+          <a href="#projects" class="px-8 py-3 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition-all font-medium inline-flex items-center gap-2 hover:gap-3">
+            View My Work
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+          <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="px-8 py-3 border border-surface-200/20 text-gray-300 hover:text-white hover:border-brand-500/40 rounded-lg transition-all font-medium inline-flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="text-brand-400 font-mono text-sm mb-2">01.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-16 flex items-center gap-4">
+          About Me
+          <span class="h-px bg-surface-800 flex-1 max-w-xs"></span>
+        </h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="md:col-span-2 space-y-5">
+          <p class="reveal text-gray-400 text-lg leading-relaxed">
+            I'm a backend developer who thrives at the intersection of <span class="text-gray-200">fintech</span> and <span class="text-gray-200">blockchain</span>. My journey started with web development internships and evolved into building enterprise-grade systems that handle hundreds of thousands of transactions monthly.
+          </p>
+          <p class="reveal reveal-delay-1 text-gray-400 text-lg leading-relaxed">
+            Currently at <span class="text-gray-200">V&nbsp;Systems</span>, I'm working on Malaysia's pilot asset tokenization program in partnership with <span class="text-gray-200">Maybank</span> and <span class="text-gray-200">Khazanah</span>, engineering APIs for the VIO blockchain platform that serves 50+ partner brands.
+          </p>
+          <p class="reveal reveal-delay-2 text-gray-400 text-lg leading-relaxed">
+            I'm passionate about leveraging <span class="text-gray-200">AI tools</span> to boost developer productivity and building systems that improve financial accessibility. When I'm not coding, you'll find me watching anime, playing football, or following MMA events.
+          </p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-xl p-5 text-center stat-card">
+              <div class="text-3xl font-bold text-brand-400 mb-1">100K+</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Monthly Txns</div>
+            </div>
+            <div class="glass rounded-xl p-5 text-center stat-card" style="animation-delay: 0.5s">
+              <div class="text-3xl font-bold text-brand-400 mb-1">99.8%</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Uptime</div>
+            </div>
+            <div class="glass rounded-xl p-5 text-center stat-card" style="animation-delay: 1s">
+              <div class="text-3xl font-bold text-brand-400 mb-1">50+</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Partners</div>
+            </div>
+            <div class="glass rounded-xl p-5 text-center stat-card" style="animation-delay: 1.5s">
+              <div class="text-3xl font-bold text-brand-400 mb-1">20%</div>
+              <div class="text-xs text-gray-500 uppercase tracking-wider">Faster w/ AI</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-24 md:py-32 bg-surface-900/30">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="text-brand-400 font-mono text-sm mb-2">02.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-16 flex items-center gap-4">
+          Experience
+          <span class="h-px bg-surface-800 flex-1 max-w-xs"></span>
+        </h2>
+      </div>
+
+      <div class="relative">
+        <!-- Timeline line -->
+        <div class="absolute left-4 md:left-8 top-0 bottom-0 w-px bg-surface-800"></div>
+
+        <!-- V Systems -->
+        <div class="reveal relative pl-12 md:pl-20 pb-16">
+          <div class="absolute left-2 md:left-6 top-1 w-4 h-4 bg-brand-500 rounded-full timeline-dot"></div>
+          <div class="glass rounded-xl p-6 md:p-8 card-hover">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Backend Developer</h3>
+                <p class="text-brand-400 font-medium">V Systems</p>
+              </div>
+              <span class="text-sm text-gray-500 font-mono bg-surface-950/50 px-3 py-1 rounded-full">Oct 2024 — Present</span>
+            </div>
+            <ul class="space-y-3 text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Partnered with <strong class="text-gray-200">Maybank</strong> and <strong class="text-gray-200">Khazanah</strong> for Malaysia's pilot asset tokenization program — 10,000+ assets tokenized with 99.9% accuracy</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Migrated JavaScript (Express.js) codebase to <strong class="text-gray-200">TypeScript (NestJS)</strong> for improved type safety and maintainability</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Engineered backend APIs for VIO blockchain platform serving <strong class="text-gray-200">50+ partner brands</strong> with 100,000+ monthly transactions at 99.8% uptime</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Optimized MongoDB aggregation pipelines for significantly improved query performance</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Leveraged <strong class="text-gray-200">AI tools (GitHub Copilot)</strong> to reduce development time by 20%</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">TypeScript</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">NestJS</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">MongoDB</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Blockchain</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">AI Tooling</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Masverse -->
+        <div class="reveal relative pl-12 md:pl-20 pb-16">
+          <div class="absolute left-2 md:left-6 top-1 w-4 h-4 bg-brand-500/60 rounded-full timeline-dot" style="box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px rgba(51,141,255,0.6)"></div>
+          <div class="glass rounded-xl p-6 md:p-8 card-hover">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Full Stack Developer</h3>
+                <p class="text-brand-400 font-medium">Masverse Sdn Bhd</p>
+              </div>
+              <span class="text-sm text-gray-500 font-mono bg-surface-950/50 px-3 py-1 rounded-full">Jun — Oct 2024</span>
+            </div>
+            <ul class="space-y-3 text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Designed <strong class="text-gray-200">upgradeable smart contracts</strong> using Hardhat and beacon proxy pattern for Layer 1 blockchain</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Wrote comprehensive unit tests achieving <strong class="text-gray-200">full coverage</strong> for ERC20 and ERC721 token contracts</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Solidity</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Hardhat</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Smart Contracts</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">ERC20/ERC721</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Innov8tif -->
+        <div class="reveal relative pl-12 md:pl-20 pb-16">
+          <div class="absolute left-2 md:left-6 top-1 w-4 h-4 bg-brand-500/40 rounded-full timeline-dot" style="box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px rgba(51,141,255,0.4)"></div>
+          <div class="glass rounded-xl p-6 md:p-8 card-hover">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Mobile App Developer</h3>
+                <p class="text-brand-400 font-medium">Innov8tif</p>
+              </div>
+              <span class="text-sm text-gray-500 font-mono bg-surface-950/50 px-3 py-1 rounded-full">Feb — Jun 2021</span>
+            </div>
+            <ul class="space-y-3 text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Developed Java-based Android SDK components for <strong class="text-gray-200">eKYC software</strong></span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Improved document authenticity thresholds with Java-based classification models</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Java</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Android</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">eKYC</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Artisan -->
+        <div class="reveal relative pl-12 md:pl-20">
+          <div class="absolute left-2 md:left-6 top-1 w-4 h-4 bg-brand-500/25 rounded-full timeline-dot" style="box-shadow: 0 0 0 4px #0f172a, 0 0 0 6px rgba(51,141,255,0.25)"></div>
+          <div class="glass rounded-xl p-6 md:p-8 card-hover">
+            <div class="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-xl font-bold text-white">Web Developer</h3>
+                <p class="text-brand-400 font-medium">Artisan IT Solutions</p>
+              </div>
+              <span class="text-sm text-gray-500 font-mono bg-surface-950/50 px-3 py-1 rounded-full">2019 — 2020</span>
+            </div>
+            <ul class="space-y-3 text-gray-400">
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Built sales funnel web application with WYSIWYG editor (GrapesJs)</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Integrated <strong class="text-gray-200">PayPal and Stripe</strong> payment gateways</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="text-brand-500 mt-1.5 flex-shrink-0">▹</span>
+                <span>Implemented multi-tenancy functionality with custom middleware</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-5">
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">JavaScript</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">PHP</span>
+              <span class="text-xs font-mono text-brand-400 bg-brand-950/50 px-2.5 py-1 rounded">Payment APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="text-brand-400 font-mono text-sm mb-2">03.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-16 flex items-center gap-4">
+          Projects
+          <span class="h-px bg-surface-800 flex-1 max-w-xs"></span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Lottery 4D dApp -->
+        <div class="reveal glass rounded-xl p-6 card-hover group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+              </svg>
+            </div>
+            <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-gray-500 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Lottery 4D dApp</h3>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Decentralized lottery system with verifiable randomness using Chainlink VRF for provably fair draws.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-mono text-gray-500">Next.js</span>
+            <span class="text-xs font-mono text-gray-500">Foundry</span>
+            <span class="text-xs font-mono text-gray-500">Chainlink VRF</span>
+            <span class="text-xs font-mono text-gray-500">Solidity</span>
+          </div>
+        </div>
+
+        <!-- Escrow dApp -->
+        <div class="reveal reveal-delay-1 glass rounded-xl p-6 card-hover group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+            </div>
+            <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-gray-500 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Escrow dApp</h3>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Trustless escrow service with WalletConnect integration for secure peer-to-peer transactions on-chain.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-mono text-gray-500">WalletConnect</span>
+            <span class="text-xs font-mono text-gray-500">Solidity</span>
+            <span class="text-xs font-mono text-gray-500">Ethereum</span>
+          </div>
+        </div>
+
+        <!-- Block Explorer -->
+        <div class="reveal reveal-delay-2 glass rounded-xl p-6 card-hover group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+            <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-gray-500 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Block Explorer</h3>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Real-time blockchain explorer for viewing transactions, blocks, and addresses with live data feeds.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-mono text-gray-500">React</span>
+            <span class="text-xs font-mono text-gray-500">Ethers.js</span>
+            <span class="text-xs font-mono text-gray-500">Etherscan API</span>
+          </div>
+        </div>
+
+        <!-- Twitter Analysis -->
+        <div class="reveal glass rounded-xl p-6 card-hover group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+              </svg>
+            </div>
+            <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-gray-500 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Twitter Analysis</h3>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">NLP-powered tweet analysis tool for extracting sentiment insights and generating visualizations.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-mono text-gray-500">Python</span>
+            <span class="text-xs font-mono text-gray-500">TextBlob</span>
+            <span class="text-xs font-mono text-gray-500">NLP</span>
+          </div>
+        </div>
+
+        <!-- Telegram Bot -->
+        <div class="reveal reveal-delay-1 glass rounded-xl p-6 card-hover group">
+          <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 rounded-lg bg-brand-500/10 flex items-center justify-center">
+              <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+              </svg>
+            </div>
+            <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-gray-500 hover:text-brand-400 transition-colors">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            </a>
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Telegram Bot</h3>
+          <p class="text-gray-400 text-sm mb-4 leading-relaxed">Task management bot for Telegram with list-keeping capabilities for personal productivity.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs font-mono text-gray-500">Node.js</span>
+            <span class="text-xs font-mono text-gray-500">Telegram API</span>
+          </div>
+        </div>
+
+        <!-- CTA Card -->
+        <div class="reveal reveal-delay-2 border border-dashed border-surface-800 rounded-xl p-6 flex flex-col items-center justify-center text-center hover:border-brand-500/30 transition-colors">
+          <p class="text-gray-500 mb-3">More projects on</p>
+          <a href="https://github.com/weikenchoo" target="_blank" rel="noopener" class="text-brand-400 hover:text-brand-300 font-medium inline-flex items-center gap-2 transition-colors">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+            GitHub Profile
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 md:py-32 bg-surface-900/30">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="text-brand-400 font-mono text-sm mb-2">04.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-16 flex items-center gap-4">
+          Skills &amp; Tech
+          <span class="h-px bg-surface-800 flex-1 max-w-xs"></span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Languages -->
+        <div class="reveal">
+          <h3 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+            Languages
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">TypeScript</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">JavaScript</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Solidity</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Java</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Python</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">PHP</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">SQL</span>
+          </div>
+        </div>
+
+        <!-- Frameworks -->
+        <div class="reveal reveal-delay-1">
+          <h3 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            Frameworks
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Node.js</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">NestJS</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Express</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">React</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Next.js</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Vue</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Django</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Laravel</span>
+          </div>
+        </div>
+
+        <!-- Blockchain -->
+        <div class="reveal reveal-delay-2">
+          <h3 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            Blockchain &amp; Data
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Hardhat</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Foundry</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">MongoDB</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Ethers.js</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Chainlink</span>
+          </div>
+        </div>
+
+        <!-- Domains -->
+        <div class="reveal reveal-delay-3">
+          <h3 class="text-sm font-semibold text-brand-400 uppercase tracking-wider mb-4 flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            Domains
+          </h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">API Design</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Database Optimization</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Smart Contracts</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">AI Tooling</span>
+            <span class="skill-pill text-sm text-gray-300 bg-surface-800/80 border border-surface-800 px-3 py-1.5 rounded-lg cursor-default">Fintech</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-24 md:py-32">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal">
+        <p class="text-brand-400 font-mono text-sm mb-2">05.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-16 flex items-center gap-4">
+          Education
+          <span class="h-px bg-surface-800 flex-1 max-w-xs"></span>
+        </h2>
+      </div>
+
+      <div class="reveal max-w-2xl">
+        <div class="glass rounded-xl p-8 card-hover">
+          <div class="flex items-start gap-5">
+            <div class="w-14 h-14 rounded-xl bg-brand-500/10 flex items-center justify-center flex-shrink-0">
+              <svg class="w-7 h-7 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-white mb-1">The University of Nottingham</h3>
+              <p class="text-brand-400 font-medium mb-2">BSc Computer Science with Artificial Intelligence</p>
+              <p class="text-gray-500 text-sm font-mono mb-4">Graduated Aug 2022 · Second Class Division One (2:1)</p>
+              <div class="flex items-center gap-2 text-gray-400 text-sm">
+                <svg class="w-4 h-4 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                Vice President of Computer Science Society (2019/2020)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 md:py-32 bg-surface-900/30">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <div class="reveal max-w-2xl mx-auto">
+        <p class="text-brand-400 font-mono text-sm mb-2">06.</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Get In Touch</h2>
+        <p class="text-gray-400 text-lg mb-10 leading-relaxed">
+          I'm always interested in hearing about new opportunities, especially in backend development, fintech, or blockchain. Whether you have a question or just want to say hi, feel free to reach out!
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a href="mailto:weikenchoo@gmail.com" class="px-8 py-3.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg transition-all font-medium inline-flex items-center gap-2 hover:gap-3 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            Say Hello
+          </a>
+          <a href="https://linkedin.com/in/choo-wei-ken-72371613b" target="_blank" rel="noopener" class="px-8 py-3.5 border border-surface-200/20 text-gray-300 hover:text-white hover:border-brand-500/40 rounded-lg transition-all font-medium inline-flex items-center gap-2 w-full sm:w-auto justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+        <div class="flex items-center justify-center gap-6 text-gray-500 text-sm">
+          <span class="inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Subang Jaya, Malaysia
+          </span>
+          <span class="inline-flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+            +60 12-236 8530
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 border-t border-surface-800/50">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <p class="text-gray-600 text-sm">
+        Designed &amp; Built by <span class="text-gray-400">Choo Wei Ken</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Intersection Observer for reveal animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Navbar background on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-surface-950/80', 'backdrop-blur-lg', 'border-b', 'border-surface-800/50');
+      } else {
+        navbar.classList.remove('bg-surface-950/80', 'backdrop-blur-lg', 'border-b', 'border-surface-800/50');
+      }
+    });
+
+    // Active nav link
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    window.addEventListener('scroll', () => {
+      let current = '';
+      sections.forEach(section => {
+        const top = section.offsetTop - 100;
+        if (window.scrollY >= top) {
+          current = section.getAttribute('id');
+        }
+      });
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    });
+
+    // Mobile menu
+    const menuToggle = document.getElementById('menu-toggle');
+    const menuClose = document.getElementById('menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+    menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // Close mobile menu on outside click
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
